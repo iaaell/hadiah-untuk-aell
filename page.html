@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Video with Back Button</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: #000;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        flex-direction: column;
+    }
+
+  
+    .back-btn {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        padding: 10px 20px;
+        background: rgba(255, 255, 255, 0.8);
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+        text-decoration: none;
+        color: black;
+        transition: 0.3s;
+    }
+
+    .back-btn:hover {
+        background: white;
+        transform: scale(1.05);
+    }
+
+
+    video {
+        width: 90%;        
+        height: auto;
+        border-radius: 12px;
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+    }
+</style>
+
+</head>
+<body>
+
+<a href="index.html" class="back-btn">⬅ Kembali</a>
+
+<video controls>
+    <source src="https://drive.google.com/uc?export=download&id=1tnDdv-l8ufskwOLBnBkQKyBJb5LQtvgY" type="video/mp4">
+
+</video>
+
+</body>
+</html>

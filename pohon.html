@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Merry Christmas Aell</title>
+
+<style>
+
+  .nav-button {
+    position: fixed;
+    bottom: 20px;
+    padding: 12px 22px;
+    background: #ff6fa8; 
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: 0.25s ease;
+}
+
+.nav-button:hover {
+    transform: scale(1.1);
+    background: #ff3f89;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.25);
+}
+
+#backButton {
+    left: 20px; 
+}
+
+#nextButton {
+    right: 20px; 
+}
+
+  :root{
+    --bg1:#0b3b5e;
+    --bg2:#7fd3ff;
+    --tree-dark:#0b7a3a;
+    --tree-mid:#19a24b;
+    --tree-light:#6fdc84;
+    --star:#ffd54a;
+  }
+
+  body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(180deg,var(--bg1),var(--bg2));
+    overflow:hidden;
+  }
+
+  .scene{
+    width:420px;
+    max-width:95vw;
+    text-align:center;
+    padding:30px;
+    position:relative;
+  }
+
+
+  .title{
+    font-size:28px;
+    font-weight:700;
+    color:#ffd86b;
+    margin-bottom:16px;
+    text-shadow:0 0 9px rgba(255,230,140,0.9), 0 0 18px rgba(255,180,60,0.7);
+    letter-spacing:2px;
+    font-family: "Poppins", sans-serif;
+  }
+
+
+  svg{width:100%; height:auto; display:block; margin:0 auto;}
+
+ 
+  .layer{
+    transform-origin:50% 100%;
+    transform:scaleY(0);
+    opacity:0;
+    animation: grow 0.8s ease forwards;
+  }
+  .l1{animation-delay:0.6s}
+  .l2{animation-delay:1s}
+  .l3{animation-delay:1.4s}
+  .l4{animation-delay:1.8s}
+
+  @keyframes grow{ to{transform:scaleY(1); opacity:1}}
+.snowflake {
+        position: fixed;
+        top: -10px;
+        color: white;
+        font-size: 18px;
+        pointer-events: none;
+        animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(110vh);
+            opacity: 0;
+        }
+    }
+
+
+  
+  .trunk{
+    transform:scaleY(0);
+    opacity:0;
+    transform-origin:50% 100%;
+    animation: trunkIn .7s 2.1s forwards;
+  }
+  @keyframes trunkIn{to{transform:scaleY(1); opacity:1}}
+
+  .star{
+    transform:scale(0);
+    fill:var(--star);
+    filter:drop-shadow(0 0 7px rgba(255,215,90,0.8));
+    animation: starPop .6s 2.3s ease-out forwards,
+               starBlink 2s 3s infinite;
+  }
+  @keyframes starPop{to{transform:scale(1)}}
+  @keyframes starBlink{
+    0%,100%{opacity:1}
+    50%{opacity:.5}
+  }
+
+
+  .light{
+    opacity:0;
+    animation: blink 1.4s infinite;
+  }
+  @keyframes blink{
+    0%{opacity:0.2}
+    50%{opacity:1}
+    100%{opacity:0.2}
+  }
+
+ 
+  .gift{
+    opacity:0;
+    animation: popUp .7s ease forwards;
+  }
+  @keyframes popUp{
+    from{transform:translateY(20px) scale(.5); opacity:0}
+    to{transform:translateY(0) scale(1); opacity:1}
+  }
+
+  .g1{animation-delay:2.7s}
+  .g2{animation-delay:2.85s}
+  .g3{animation-delay:3s}
+  .g4{animation-delay:3.15s}
+  .g5{animation-delay:3.3s}
+
+</style>
+</head>
+<body>
+
+  <button id="backButton" class="nav-button" onclick="goBack()">◀ Back</button>
+<button id="nextButton" class="nav-button" onclick="goNext()">Next ▶</button>
+
+<div class="scene">
+
+  <div class="title">MERRY CHRISTMAS AELL</div>
+
+  <svg viewBox="0 0 420 420">
+
+  
+    <g class="layer l1">
+      <polygon points="210,60 170,130 250,130" fill="var(--tree-dark)"></polygon>
+    </g>
+    <g class="layer l2">
+      <polygon points="210,120 140,200 280,200" fill="var(--tree-mid)"></polygon>
+    </g>
+    <g class="layer l3">
+      <polygon points="210,200 110,300 310,300" fill="var(--tree-dark)"></polygon>
+    </g>
+    <g class="layer l4">
+      <polygon points="210,270 70,380 350,380" fill="var(--tree-light)"></polygon>
+    </g>
+
+   
+    <rect class="trunk" x="190" y="380" width="40" height="30" rx="4" fill="#6b3b20"></rect>
+
+
+    <g transform="translate(210,50)">
+      <polygon class="star" points="0,-16 4,-4 16,-4 6,3 9,15 0,8 -9,15 -6,3 -16,-4 -4,-4" />
+    </g>
+
+
+    <g>
+      <circle class="light" cx="180" cy="165" r="6" fill="#ff6b6b"></circle>
+      <circle class="light" cx="230" cy="165" r="6" fill="#6bc5ff"></circle>
+      <circle class="light" cx="160" cy="230" r="7" fill="#ffd166"></circle>
+      <circle class="light" cx="260" cy="230" r="7" fill="#b98cff"></circle>
+      <circle class="light" cx="210" cy="300" r="7" fill="#ff6b6b"></circle>
+    </g>
+
+  
+    <rect class="gift g1" x="130" y="390" width="50" height="30" rx="4" fill="#ff6b6b"></rect>
+    <rect class="gift g2" x="185" y="395" width="45" height="28" rx="4" fill="#6bc5ff"></rect>
+    <rect class="gift g3" x="235" y="388" width="55" height="34" rx="4" fill="#ffd166"></rect>
+    <rect class="gift g4" x="105" y="400" width="40" height="26" rx="4" fill="#b98cff"></rect>
+    <rect class="gift g5" x="290" y="398" width="45" height="28" rx="4" fill="#ff9f43"></rect>
+
+  </svg>
+</div>
+
+</body>
+
+<script>
+    function goBack() {
+        window.location.href = "surat.html"; 
+    }
+
+    function goNext() {
+        window.location.href = "bunga.html"; 
+    }
+
+    function createSnow() {
+    const snow = document.createElement("div");
+    snow.classList.add("snowflake");
+    snow.textContent = "❄";
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.animationDuration = 3 + Math.random() * 5 + "s";
+    snow.style.opacity = 0.4 + Math.random();
+
+    document.body.appendChild(snow);
+
+    setTimeout(() => snow.remove(), 8000);
+}
+setInterval(createSnow, 200);
+</script>
+
+
+</html>

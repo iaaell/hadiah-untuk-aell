@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Selamat Datang - Tantangan Natal</title>
+    <style>
+        
+        .nav-button {
+    position: fixed;
+    bottom: 20px;
+    padding: 12px 22px;
+    background: #ff6fa8; /* warna bisa diganti */
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: 0.25s ease;
+}
+
+.nav-button:hover {
+    transform: scale(1.1);
+    background: #ff3f89;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.25);
+}
+
+#backButton {
+    left: 20px; /* pojok kiri bawah */
+}
+
+#nextButton {
+    right: 20px; /* pojok kanan bawah */
+}
+
+
+        
+        
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(#0a0f33, #1a1f50);
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            text-align: center;
+        }
+
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: white;
+            font-size: 1em;
+            animation: fall 10s linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh); }
+            100% { transform: translateY(110vh); }
+        }
+
+        .container {
+            margin-top: 10%;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            width: 400px;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            margin-left: auto;
+            margin-right: auto;
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 10px #ff3333; }
+            to { box-shadow: 0 0 20px #ff6666; }
+        }
+
+        input {
+            width: 80%;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #ff3333;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #ff6666;
+        }
+
+        #error {
+            margin-top: 10px;
+            color: #ffaaaa;
+            font-size: 14px;
+        }
+
+        
+    </style>
+</head>
+
+<body>
+
+    
+<button id="nextButton" class="nav-button" onclick="goNext()">Next ▶</button>
+
+    <script>
+        for (let i = 0; i < 40; i++) {
+            let snow = document.createElement("div");
+            snow.classList.add("snowflake");
+            snow.style.left = Math.random() * 100 + "vw";
+            snow.style.animationDuration = 5 + Math.random() * 5 + "s";
+            snow.style.fontSize = (10 + Math.random() * 20) + "px";
+            snow.innerHTML = "❄";
+            document.body.appendChild(snow);
+        }
+</script>
+
+<script>
+    
+    function goNext() {
+        window.location.href = "surat.html"; 
+    }
+</script>
+
+
+    <div class="container">
+        <h2>🎄 Tantangan Natal 🎄</h2>
+        <p>Aell Jawab Untuk Masuk Ke Halaman Berikutnya:</p>
+
+        <p id="question"><b>“Tanggal berapa hari natal diperingati?”</b></p>
+
+        <input type="text" id="answer" placeholder="Masukkan jawaban...">
+        <br>
+        <button onclick="checkAnswer()">Kirim Jawaban</button>
+
+        <p id="error"></p>
+    </div>
+
+    <script>
+    let step = 1;   
+    function checkAnswer() {
+        let ans = document.getElementById("answer").value.trim().toLowerCase();
+
+        
+        if (step === 1) {
+            if (ans === "25" || ans === "25 desember" || ans === "25/12") {
+
+                step = 2;
+                document.getElementById("error").innerText = "";
+                document.getElementById("answer").value = "";
+
+                document.getElementById("question").innerHTML =
+                    "<b>Pertanyaan kedua:</b><br>Dimana Yesus dilahirkan?";
+                return;
+            } else {
+                document.getElementById("error").innerText = "Jawaban salah, coba lagi ya!";
+                return;
+            }
+        }
+
+       
+        if (step === 2) {
+            if (ans === "Betlehem" || ans === "betlehem") {
+
+                step = 3;
+                document.getElementById("error").innerText = "";
+                document.getElementById("answer").value = "";
+
+                
+                document.getElementById("question").innerHTML =
+                    "<b>Pertanyaan terakhir:</b><br>Apa warna baju dan topi santa claus?";
+                return;
+            } else {
+                document.getElementById("error").innerText = "Masih salah nih! coba lagi!";
+                return;
+            }
+        }
+
+        
+        if (step === 3) {
+            if (ans === "merah") { 
+                window.location.href="page.html";
+               
+            } else {
+                document.getElementById("error").innerText = "Salah, coba lagi yaa! 🎅";
+            }
+        }
+    }
+    </script>
+
+</body>
+</html>
